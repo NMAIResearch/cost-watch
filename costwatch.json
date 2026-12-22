@@ -5,8 +5,8 @@
     "concept_doi": "10.5281/zenodo.20541643",
     "orcid": "0009-0003-4213-7769",
     "author": "NMAI Research",
-    "signal_name": "Hyperscaler capital-expenditure guidance turning down",
-    "signal_note": "The single indicator this series watches. A down-revision in the Big Four's forward capex guide is the trigger. It was first testable at the late-July 2026 Q2 window and did not fire there: all four reported and none conceded a demand-led cut. It has not fired in any issue to date."
+    "signal_name": "Hyperscaler capital-expenditure guidance cut for weaker demand",
+    "signal_note": "The single indicator this series watches: a cut in the Big Four's forward capex guide that the company itself puts down to weaker demand. A lower figure for another reason does not count. It was first testable at the late-July 2026 Q2 window and did not fire there: all four reported and none conceded a demand-led cut. It has not fired in any issue to date; for Issue 7, Amazon's October call could not be opened."
   },
   "issues": [
     {
@@ -159,13 +159,349 @@
         "The committed forward obligation stack rather than the annual guide, which no capex guidance figure captures.",
         "Amazon and Apple (30 July) and Nvidia (late August), to close the Q2 window."
       ]
+    },
+    {
+      "n": 7,
+      "week": "Week of 22 December 2026",
+      "pub": "22 December 2026",
+      "doi": "10.5281/zenodo.25546294",
+      "status": "EXPANSIONARY",
+      "trigger": false,
+      "thread": "On the three plans we measured, a full month's use came to many times the fee, counted at the prices that developers pay. Each company sets its own developer prices, so a plan with dearer models can look better here, even if it gets less work done. Our monthly figures assume that the whole allowance is used every week. This series waits for one event: a big spender cuts its plan for data centres and equipment, and gives weaker demand as the reason. That did not happen in the records read; Amazon's October call could not be opened.",
+      "tables": [
+        {
+          "title": "Worth of a full month at developer prices, in US dollars. The number in brackets compares it with the monthly fee: 20 means twenty times the fee",
+          "columns": [
+            "Plan",
+            "Price a month",
+            "Our figure",
+            "Others report, December 2026",
+            "How we know it"
+          ],
+          "rows": [
+            [
+              "Google AI Pro",
+              "$19.99",
+              "none",
+              "$170 to $530 (9 to 26)",
+              "measured by others, not checked by us"
+            ],
+            [
+              "Claude Pro (Anthropic)",
+              "$20",
+              "$890 to $1,300 (45 to 65)",
+              "$930 (46)",
+              "calculated from the company's own statement"
+            ],
+            [
+              "ChatGPT Plus (OpenAI)",
+              "$20",
+              "$350 to $730 (17 to 37)",
+              "$360 to $430 (18 to 22)",
+              "measured here"
+            ],
+            [
+              "Google AI Ultra 5x",
+              "$99.99",
+              "none",
+              "no direct Gemini measurement found",
+              "no figure that we can stand behind"
+            ],
+            [
+              "Claude Max (Anthropic)",
+              "$100",
+              "$4,450 to $6,510 (45 to 65)",
+              "$3,410 (34)",
+              "calculated from the company's own statement"
+            ],
+            [
+              "ChatGPT Pro 100 (OpenAI)",
+              "$100",
+              "$2,780 to $4,880 (28 to 49)",
+              "$2,380 to $4,300 (24 to 43)",
+              "measured here"
+            ],
+            [
+              "Google AI Ultra 20x",
+              "$199.99",
+              "none",
+              "with Gemini Neon $9,520 (48); mostly with Neon, at least $9,720 from one week and at least $7,120 from the next (at least 49 and 36); with Carbon $3,170 (16); one short test $1,000 (5)",
+              "measured by others, not checked by us"
+            ],
+            [
+              "Claude Ultra (Anthropic)",
+              "$200",
+              "$8,910 to $13,020 (45 to 65)",
+              "$8,330 to $10,150 (42 to 51)",
+              "measured here"
+            ],
+            [
+              "ChatGPT Pro 200 (OpenAI)",
+              "$200",
+              "none",
+              "$4,460 to $9,680 (22 to 48)",
+              "measured by others, not checked by us"
+            ],
+            [
+              "ChatGPT Pro 500 (OpenAI)",
+              "$500",
+              "$13,890 to $24,420 (28 to 49)",
+              "$11,170 (22)",
+              "estimated from Pro 100 with earlier advertised limits"
+            ]
+          ],
+          "right": [
+            1
+          ]
+        },
+        {
+          "title": "An agent's day and 1,000 single requests at posted prices, in US dollars, the dearest day first",
+          "columns": [
+            "Company",
+            "Model and price, in/out",
+            "1,000 requests",
+            "An agent's day",
+            "Ability"
+          ],
+          "rows": [
+            [
+              "OpenAI",
+              "GPT-6.3 Astra ($8/$40)",
+              "$600",
+              "$70",
+              "175"
+            ],
+            [
+              "Anthropic",
+              "Claude Fable 5.2 ($8/$40)",
+              "$600",
+              "$60",
+              "172"
+            ],
+            [
+              "Anthropic",
+              "Claude Opus 5.6 ($4/$20)",
+              "$300",
+              "$35",
+              "no score"
+            ],
+            [
+              "Google",
+              "Gemini Carbon ($4/$20)",
+              "$300",
+              "$33",
+              "170"
+            ],
+            [
+              "Meta",
+              "Muse Wonder ($4/$20)",
+              "$300",
+              "$33",
+              "162"
+            ],
+            [
+              "Google",
+              "Gemini Neon ($3/$15)",
+              "$225",
+              "$24.75",
+              "171"
+            ],
+            [
+              "Moonshot AI",
+              "Kimi K3.1 Pro ($2/$10)",
+              "$150",
+              "$21.50",
+              "161"
+            ],
+            [
+              "Z.ai",
+              "GLM-5.4 ($1.40/$4.40)",
+              "$92",
+              "$19.10",
+              "158"
+            ],
+            [
+              "OpenAI",
+              "GPT-6.2 Sol ($2/$10)",
+              "$150",
+              "$17.50",
+              "169"
+            ],
+            [
+              "Anthropic",
+              "Claude Sonnet 5.6 ($2/$10)",
+              "$150",
+              "$17.50",
+              "no score"
+            ],
+            [
+              "Meta",
+              "Muse Spark 1.3 ($1.25/$4.25)",
+              "$83.75",
+              "$13.19",
+              "158"
+            ],
+            [
+              "Google",
+              "Gemini Helium ($1.50/$7.50)",
+              "$112.50",
+              "$12.38",
+              "no score"
+            ],
+            [
+              "OpenAI",
+              "GPT-6.1 Terra ($1/$5)",
+              "$75",
+              "$8.75",
+              "168"
+            ],
+            [
+              "DeepSeek",
+              "DeepSeek V4 Pro (peak $1.32/$3.96, other hours $0.66/$1.98)",
+              "peak $85.80, other hours $42.90",
+              "peak $7.81, other hours $3.91",
+              "156 (13 August build)"
+            ],
+            [
+              "MiniMax",
+              "MiniMax-M4 ($0.80/$3.10)",
+              "$55.50",
+              "$6.43",
+              "no score"
+            ],
+            [
+              "Anthropic",
+              "Claude Haiku 5.5 ($0.10/$0.50)",
+              "$7.50",
+              "$5.63",
+              "160"
+            ],
+            [
+              "Google",
+              "Gemini 3.5 Flash-Lite ($0.30/$2.50)",
+              "$27.50",
+              "$3.98",
+              "146"
+            ],
+            [
+              "Tencent",
+              "Hy4 ($0.417/$1.2505)",
+              "$27.10",
+              "$2.82",
+              "160"
+            ],
+            [
+              "Z.ai",
+              "GLM-5.3-Flash ($0.15/$0.50)",
+              "$10",
+              "$2.18",
+              "153"
+            ],
+            [
+              "DeepSeek",
+              "DeepSeek V4.1 Flash (peak $0.30/$1.20, other hours $0.15/$0.60)",
+              "peak $21, other hours $10.50",
+              "peak $1.80, other hours $0.90",
+              "159 (17 October build)"
+            ],
+            [
+              "Moonshot AI",
+              "Kimi K3.2 Flash ($0.30/$1.20)",
+              "$21",
+              "$1.80",
+              "no score"
+            ],
+            [
+              "MiniMax",
+              "MiniMax-M3.1-Flash ($0.15/$0.60)",
+              "$10.50",
+              "$1.50",
+              "no score"
+            ],
+            [
+              "OpenAI",
+              "GPT-6 Luna ($0.10/$0.50)",
+              "$7.50",
+              "$1.13",
+              "157"
+            ],
+            [
+              "Meta",
+              "Muse Ember 1.1 ($0.07/$0.35)",
+              "$5.25",
+              "$0.50",
+              "160"
+            ],
+            [
+              "Tencent",
+              "Hy4 flash ($0.07/$0.281)",
+              "$4.91",
+              "$0.50",
+              "no score"
+            ],
+            [
+              "Alibaba",
+              "Qwen4-Max ($1.50/$4.50)",
+              "$97.50",
+              "at most $81.38",
+              "160"
+            ],
+            [
+              "Alibaba",
+              "Qwen3.8-Flash ($0.15/$0.47)",
+              "$9.85",
+              "at most $8.15",
+              "no score"
+            ]
+          ],
+          "right": [
+            2,
+            3,
+            4
+          ]
+        }
+      ],
+      "developments": [
+        "About $200 a month: no clear winner. One developer found similar figures for Claude Ultra, Google AI Ultra and ChatGPT Pro 200, with mainly Claude Opus, Gemini Neon and GPT-6.3 Astra. Two other reports, by ModelDial and Wokey, put ChatGPT Pro 200 below that developer's figure. Google's figure falls sharply with the dearer Gemini Carbon.",
+        "$100 a month: no clear winner. The figures for Claude Max and ChatGPT Pro 100 overlap.",
+        "About $20 a month: Claude Pro comes out highest in the one outside source that measured Claude Pro, ChatGPT Plus and Google AI Pro. Our own estimate also puts it above ChatGPT Plus.",
+        "Which one for you? If you rarely reach the limit, you may have little use for a larger plan. If you reach it now and then, check whether you can buy credits for the work you do. If you reach it every week, compare the cost of those credits with the price of the next plan. Other benefits may matter too.",
+        "Do your chats or agents run for long? A long conversation uses up the allowance faster than a new one. Google's advice is to start a new chat for a new topic, so that the model does not have to read the old one again. A long pause can cost extra: after one, Claude counts the stored files of a project in full again.",
+        "\"Measured here\" means on the author's computer. \"Calculated\" means that the company gives the plan as a multiple of one that we measured. ChatGPT Pro 500 is an estimate. Such a calculation assumes that a plan with twice the advertised allowance covers twice as much of the same work. That can fail when plans include different models.",
+        "The work that a dollar buys. In one developer's test of ten small coding jobs, a finished job cost $1.25 with Gemini Neon, $1.28 with Claude Opus 5.5 and $2.51 with GPT-6.3 Astra. The Astra figure includes the helper agents that it started. Each job was tried once, so other jobs could give other results. FinOps LLM says that in independent tests the same coding task cost 3.3 to 4.2 times as many dollars with Claude as with OpenAI's GPT-6 Sol.",
+        "The size of an allowance does not show how good a model is. We measured three plans, and a Claude model was used for that and for the draft of this text. So the reports of others stand beside our own figures.",
+        "The issue itself also has a table of 29 plans of eight companies with their limits, one of 16 lines with the reports of others, and one on keeping the cache.",
+        "For developers: the price table gives the cost of one agent at work for a day and of 1,000 single requests, on 27 models of ten companies. The agent's day has 500 steps. At each step it reads a conversation of 100,000 tokens again, gets 4,000 new tokens and writes 1,500. Each single request has 50,000 tokens in and 5,000 out. We assume that all stored text is found again, which not every company promises. This is one fixed example, without pauses, extra thinking or helper agents. A real agent can cost much more or much less. The table shows the prices on the makers' own pages on 22 December 2026, the dearest day first. The brackets give the posted standard price in US dollars for a million tokens, in and out, for a short prompt.",
+        "Three rows need a note on the day. Alibaba posts no price for reading stored text on its two models. Their rows take the full price for it, so the figure is an upper limit, and they stand last. Claude Haiku 5.5 charges more for a prompt above 100,000 tokens, $0.50 in and $2.50 out, and a step of this agent has 104,000. With 96,000 tokens read again instead of 100,000, its day would cost $1.11.",
+        "Keeping the cache. Between two steps, a company can keep the conversation in a store, the cache. Reading it from there is cheap, but an agent does it hundreds of times a day. Reading again and storing make up $40 of the $70 with GPT-6.3 Astra, and $20 of the $35 with Claude Opus 5.6. After a pause longer than the time for which a company keeps the text, the next step may pay for the whole conversation as new text. With Claude Opus 5.6, that costs $0.50 instead of $0.02, about as much as seven normal steps.",
+        "The last column of the price table is a rough measure of ability. It is the Epoch Capabilities Index of 22 December 2026, which sums up many tests in one number. On its scale, Claude 3.5 Sonnet, a model of 2024, stands at 130, and GPT-5, a model of 2025, at 150. \"No score\" means that the index does not list the model yet. That is not a bad mark.",
+        "The spread is wide. The dearest models cost about 122 times as much as the cheapest. That is for the single requests. For an agent's day it is about 140 times, from $70 to $0.50.",
+        "For the single requests, price does not follow ability closely. Meta's Muse Wonder costs $300 and scores 162, while OpenAI's GPT-6.1 Terra costs $75 and scores 168.",
+        "On OpenRouter, a service that passes requests on to many models, DeepSeek leads by far. Three versions of V4.1 Flash hold the first three places, with 121, 44 and 11.6 trillion tokens. Together that is 176.6 of the 256.5 trillion tokens of the first twenty entries. This ranking has limits. It is one service. It does not see customers who go to a company directly, nor the companies' own apps. OpenRouter itself says that none of its rankings measures users or spending.",
+        "Nineteen of the models can be compared with July. Of these, eight cost less, five cost the same and six cost more. As matched here, the two groups of companies moved in opposite directions. Of the ten lines of OpenAI, Anthropic and Google, six cost less, three cost the same and one costs more. Of the nine lines of the other seven companies, two cost less, two cost the same and five cost more. This picture rests on the matches. With another match for four of the rises, only DeepSeek's two lines cost more. Then twelve of the lines cost less and five cost the same.",
+        "At OpenAI, Anthropic and Google, the falls come from new models, not old ones. Nine of the ten summer models still cost what they cost on 30 July. So the saving goes to those who switch. The exception is Gemini 3.6 Flash, which is at half price until 31 December.",
+        "Microsoft lowered its figure. It now expects to spend about $170 billion in calendar 2026. It said about $190 billion in April and about $175 billion in July. The July step came from accounting. The October step came from delayed deliveries of outside capacity. It also says customer demand for Azure, its cloud platform, still exceeds supply.",
+        "Alphabet held its range. It expects $195 to $205 billion in 2026, as it did in July, and a significant increase in 2027. Meta raised the low end. Its range for 2026 is now $135 to $145 billion, narrowed from $130 to $145 billion. Amazon held its figure. It expects about $220 billion in 2026.",
+        "Amazon's October call remains unread. There is also a less comfortable reading. Microsoft has lowered the same figure twice, each time for a reason other than demand, and the reasons are its own. A quiet retreat could look the same from outside.",
+        "Cash does not cover the spending everywhere. Free cash flow is the cash left after such spending. In the third quarter it was minus $9.1 billion at Alphabet and minus $2.1 billion at Meta. At Microsoft it was plus $18.6 billion. Amazon reports twelve months: minus $42.4 billion. So at three of the four, capital spending outran operating cash flow in the period reported. The periods do not match. Over the same twelve months as Amazon, Alphabet's free cash flow was plus $19.7 billion. None of this shows weaker demand.",
+        "This issue was drafted with Claude Opus 5.6, an Anthropic model. The same model measured the use of a Claude plan and of two ChatGPT plans, and Claude's plans stand well in the comparison of plans. The comparison with July reads well for Anthropic. Three of its four lines fell and none rose, while most lines of the seven companies outside OpenAI, Anthropic and Google rose. With other matches, most of those rises turn. The table of today's prices is mixed for Anthropic. Its top model shares the highest cost, and its smallest is among the cheapest. That is for the single requests. For an agent's day, its smallest stands in the middle, since it charges more for long prompts."
+      ],
+      "net_read": "A large subscription that is used to the full holds far more than its price buys by the token. At about $200, no plan can be named the best from outside. For developers, and for a fixed number of tokens, the choice of model matters far more than the change since July. But the models are not equal in ability. In our own logs of agents, reading the conversation again was the largest single cost. At OpenAI, Anthropic and Google most lines cost less, for those who switch. At the other seven companies most lines cost more, as matched here. In the records read, none of the four spenders has said that demand for AI or cloud services is weaker. Falling prices and rising spending can go together if use grows faster than prices fall. This issue did not measure total use, or how it has grown since July.",
+      "watching": [
+        "31 December 2026. Tencent's half price for Hy4 ends at midnight, Beijing time.",
+        "1 January 2027. Google's Paid Tier prices for Gemini 3.6 Flash and its newer sibling Gemini 3.8 Flash double, from $0.75 and $3.75 to $1.50 and $7.50 for a million tokens.",
+        "3 January 2027. Use of Claude's plans counts in full again, from 16:00 Pacific time.",
+        "12 January 2027. Google starts to charge extra for storing new text on its Gemini 4 models, among them Carbon, Neon and Helium.",
+        "Late January to early February 2027. The four are expected to report again. In 2026 they did so between 28 January and 5 February. No confirmed dates for 2027 were found. Alphabet and Meta point to those calls for their 2027 plans. A lower figure blamed on demand would fire the signal.",
+        "30 June 2027. Microsoft's fiscal year ends. Its delayed spending should have arrived by then."
+      ]
     }
   ],
   "indicators": [
     {
       "name": "Core signal: capex-guidance down-revision",
       "unit": "trigger state",
-      "note": "The one thing this series watches. A down-revision in the Big Four's forward capex guide is the trigger.",
+      "note": "The one thing this series watches: a cut in the Big Four's forward capex guide that the company itself puts down to weaker demand.",
       "readings": [
         {
           "issue": 1,
@@ -196,6 +532,11 @@
           "issue": 6,
           "value": "no trigger",
           "note": "first testable quarter; none of the four conceded a demand-led cut"
+        },
+        {
+          "issue": 7,
+          "value": "no trigger",
+          "note": "none in the records read; Microsoft lowered its figure to about $170B and gave delayed deliveries as the reason; Amazon's October call could not be opened"
         }
       ]
     },
@@ -223,6 +564,11 @@
           "issue": 6,
           "value": "~$725B into the window",
           "note": "up ~77% on ~$410B in 2025; Alphabet raised to $195-205B from $180-190B, Meta narrowed upward to $130-145B, Microsoft's stated calendar-2026 expectation fell to ~$175B from the ~$190B expected on a finance-to-operating lease reclassification, plan unchanged"
+        },
+        {
+          "issue": 7,
+          "value": "not added up",
+          "note": "the four do not count in the same way: Microsoft about $170B for calendar 2026, Alphabet $195-205B, Meta $135-145B, Amazon about $220B"
         }
       ]
     },
@@ -376,6 +722,11 @@
           "issue": 6,
           "value": "MSFT backlog >2x revenue vs META FCF $784m",
           "note": "Reported the same evening, 29 July, which strips out the day's macro. Microsoft: commercial backlog more than twice the year's $331.84B revenue, Azure past $100B and up 41% on the year, though its own free cash flow fell 23% to $19.64B. Meta: $31.86B of operating cash flow almost entirely consumed by $31.08B of capex. Microsoft rose about 7% after hours, Meta fell 9.64%."
+        },
+        {
+          "issue": 7,
+          "value": "FCF below zero at 3 of 4",
+          "note": "Third quarter: Alphabet minus $9.1B, Meta minus $2.1B, Microsoft plus $18.6B. Amazon, over twelve months: minus $42.4B; Alphabet over the same twelve months: plus $19.7B. Periods and definitions differ. This issue gives no backlog figures."
         }
       ]
     }
