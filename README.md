@@ -36,7 +36,7 @@ To add the next issue: append it to `"issues"` in `costwatch.json`, add its read
 
 23 December 2026. The figures of the papers stay as published; the page now explains some of them better.
 
-- **Price spread:** each reading names its basis. The readings are not a trend.
+- **Price spread:** each reading names its basis. The readings are not a trend, and Issue 5 now says so.
 - **Cheapest open-weight model:** the step from $0.87 to $0.28 is a change of model, not a price cut.
 - **Core signal, Issue 6:** three of the four companies had reported, not all four.
 - **AI spend survey, Issue 3:** the 98% are practitioners, not enterprises.

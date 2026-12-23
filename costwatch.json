@@ -117,7 +117,7 @@
       "developments": [
         "The Big Four's 2026 capex guides still sum to roughly $725B (up ~77% on 2025). TSMC posted a record Q2 and raised its own 2026 capex to $60-64B on 16 July, a supplier signal one layer up the chain, not the hyperscaler down-revision the series tracks.",
         "The Silicon Data token-expenditure index (SDLLMTK, Bloomberg) rose into a mid-May peak as users traded up into frontier models, then fell ~20% as they rotated toward cheaper and open-weight ones, and has since stagnated.",
-        "The frontier-to-floor spread widened to roughly 446-fold: from DeepSeek V4 at ~$0.28 per million output tokens to Claude Mythos 5 at ~$125. Moonshot's Kimi K3 (16 July) matches Claude Opus 4.8 on the Intelligence Index at $3 per million input tokens, with open weights.",
+        "The frontier-to-floor spread widened to roughly 446-fold: from DeepSeek V4 at ~$0.28 per million output tokens to Claude Mythos 5 at ~$125. Moonshot's Kimi K3 (16 July) matches Claude Opus 4.8 on the Intelligence Index at $3 per million input tokens, with open weights. Note of 23 December 2026: the 446 compares output prices, while Issue 4 compared input prices, so the step from 100 to 446 is not a trend.",
         "Allianz flags the gap between AI investment and AI-related sales at ~46%, wider than the ~32% gap at the 2001 telecom peak; hyperscaler capex runs at ~45-57% of revenue and exceeds internal cash, pushing the build onto the debt markets.",
         "The motive-neutral output anchor is a METR randomised trial: experienced developers were ~19% slower with early-2025 AI. They had forecast a 24% speed-up, and afterwards still thought that AI had made them about 20% faster (a ~39-point gap between belief and result). A February 2026 update estimated the same developers ~18% faster a year on: the effect is learning-gated and badly mis-perceived, not a fixed tax.",
         "The primary, motive-neutral anchor: a Federal Reserve (Atlanta/Richmond) and Duke paper (NBER w34984, ~750 executives) measured 2025 AI labour-productivity gains at ~0.4% in low-skill services and ~0.8% in high-skill services and finance: real, positive, small, and slower than the spend.",
@@ -620,12 +620,12 @@
     {
       "name": "Cheapest open-weight inference floor",
       "unit": "USD / million output tokens",
-      "note": "The open-weight price floor that frontier list prices are measured against. The model changes: Issue 1 gives DeepSeek V4-Pro, the later issues V4-Flash. So the step from $0.87 to $0.28 is not a price cut.",
+      "note": "The open-weight price floor that frontier list prices are measured against. The model changes: $0.87 is the price of DeepSeek V4-Pro, $0.28 that of V4-Flash. So the step is not a price cut. Issues 1 and 5 say only V4; DeepSeek's price page of 30 July shows which is which.",
       "readings": [
         {
           "issue": 1,
           "value": "$0.87",
-          "note": "DeepSeek V4-Pro, 75% cut made permanent"
+          "note": "DeepSeek V4 (the V4-Pro price), 75% cut made permanent"
         },
         {
           "issue": 3,
