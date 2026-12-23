@@ -164,13 +164,13 @@ TEMPLATE = r"""<!DOCTYPE html>
     <div class="ctl">
       <label>View</label>
       <div class="seg" id="viewseg" role="group" aria-label="View">
-        <button data-v="edition" class="on" aria-pressed="true">By edition</button>
-        <button data-v="indicator" aria-pressed="false">By indicator across editions</button>
+        <button data-v="edition" class="on" aria-pressed="true">By issue</button>
+        <button data-v="indicator" aria-pressed="false">By indicator across issues</button>
       </div>
     </div>
     <div class="ctl" id="editionctl">
-      <label>Edition</label>
-      <div class="seg" id="editionseg" role="group" aria-label="Edition"></div>
+      <label>Issue</label>
+      <div class="seg" id="editionseg" role="group" aria-label="Issue"></div>
     </div>
     <div class="ctl hide" id="indicatorctl">
       <label for="indsel">Indicator</label>
@@ -209,7 +209,7 @@ $('#sigtxt').textContent = newest.status.charAt(0) + newest.status.slice(1).toLo
   + (newest.trigger ? ', trigger fired' : ', no trigger');
 if (newest.trigger){ $('#sigval').style.color = 'var(--bad)'; $('#sigval').querySelector('.dot').style.background = 'var(--bad)'; }
 $('#signote').innerHTML = '<b>' + esc(DATA.series.signal_name) + '.</b> ' + esc(DATA.series.signal_note)
-  + (fired.length ? ' It fired in Issue ' + fired.join(', ') + '. ' : ' It has not fired in the records read for any issue to date. ')
+  + (fired.length ? ' We saw it in Issue ' + fired.join(', ') + '. ' : ' We have not seen it in the records read for any issue so far. ')
   + esc(DATA.series.signal_limit || '') + ' Read across ' + DATA.issues.length + ' issues to date.';
 
 // the chosen button of a group, by colour and for screen readers
@@ -271,7 +271,7 @@ function renderIndicator(ix){
   let h = '<div class="card"><div class="head"><h2>' + esc(ind.name) + '</h2>';
   h += '<div class="meta">' + esc(ind.unit) + '</div></div><div class="body">';
   h += '<p class="thread">' + esc(ind.note) + '</p>';
-  h += '<table><thead><tr><th>Edition</th><th>Reading</th><th>Detail</th></tr></thead><tbody>';
+  h += '<table><thead><tr><th>Issue</th><th>Reading</th><th>Detail</th></tr></thead><tbody>';
   ind.readings.forEach(r => {
     const m = issueMeta(r.issue);
     h += '<tr><td class="iss">Issue ' + r.issue + '<br><span style="font-size:11px">' + esc(m.week||'') + '</span></td>'
@@ -299,7 +299,7 @@ $('#viewseg').querySelectorAll('button').forEach(b => {
   };
 });
 
-$('#foot').innerHTML = '<b>Method.</b> Each edition is a frozen, dated note; every figure is sourced in the '
+$('#foot').innerHTML = '<b>Method.</b> Each issue has a date, and its paper stays as published. Notes added later inside an issue carry their own date; every figure is sourced in the '
   + 'linked paper and marked by the kind of source (vendor claims labelled by the seller\'s business model, not treated as findings). '
   + 'This page is made by <code>build.py</code> from <code>costwatch.json</code>; the citable record is the Zenodo DOI per issue, '
   + 'and the series concept DOI above always resolves to the latest. '

@@ -6,7 +6,7 @@
     "orcid": "0009-0003-4213-7769",
     "author": "NMAI Research",
     "signal_name": "Hyperscaler capital-expenditure guidance cut for weaker demand",
-    "signal_note": "The single indicator this series watches: a cut in the Big Four's forward capex guide that the company itself puts down to weaker demand. A lower figure for another reason does not count. It was first testable at the late-July 2026 Q2 window and did not fire there: all four reported and none conceded a demand-led cut.",
+    "signal_note": "The single indicator this series watches: a cut in the Big Four's forward capex guide that the company itself puts down to weaker demand. A lower figure for another reason does not count. It could first be tested in late July 2026. Three of the four companies had reported when Issue 6 closed, and none of them gave weaker demand as a reason for a cut.",
     "signal_limit": "For Issue 7, Amazon's October call could not be opened."
   },
   "issues": [
