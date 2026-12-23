@@ -83,6 +83,7 @@ TEMPLATE = r"""<!DOCTYPE html>
   .controls{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;
     margin:18px 0 8px;padding:14px 16px;background:var(--alt);
     border:1px solid var(--line);border-radius:8px}
+  .ctl{max-width:100%}
   .ctl label{display:block;font-size:11.5px;text-transform:uppercase;letter-spacing:.04em;
     color:var(--slate);font-weight:bold;margin-bottom:6px}
   .seg{display:inline-flex;border:1px solid var(--navy);border-radius:6px;overflow:hidden;flex-wrap:wrap}
@@ -93,7 +94,7 @@ TEMPLATE = r"""<!DOCTYPE html>
     padding:8px 14px;font-size:13.5px;cursor:pointer;font-family:inherit}
   .seg button+button{border-left:1px solid var(--navy)}
   .seg button.on{background:var(--fill);color:var(--fill-fg);font-weight:bold}
-  select{padding:8px 10px;font-size:14px;font-family:inherit;
+  select{max-width:100%;padding:8px 10px;font-size:14px;font-family:inherit;
     border:1px solid var(--line);border-radius:6px;background:var(--bg-card);color:var(--body);min-width:260px}
 
   .card{margin-top:16px;border:1px solid var(--line);border-radius:8px;overflow:hidden}
