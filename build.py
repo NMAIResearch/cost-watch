@@ -2,14 +2,15 @@
 """
 build.py - regenerate index.html for the AI Cost Watch interactive tool.
 
-Reads costwatch.json (the frozen dataset) and writes a single self-contained,
+Reads costwatch.json and writes a single self-contained,
 dependency-free index.html with the data embedded verbatim. Standard library only.
 
 Usage (run in your terminal):
   python3 build.py
 
-To add a new issue: append one object to "issues" in costwatch.json (and any new
-"readings" to the indicators), then re-run this script. Nothing else changes.
+To add the next issue: append it to "issues" in costwatch.json, add its readings to
+the indicators, update "signal_note" and "signal_limit" under "series", and check the
+conflict text in this file and the README. Then run this script.
 """
 import json, pathlib
 
@@ -114,6 +115,8 @@ TEMPLATE = r"""<!DOCTYPE html>
   ul.dev li{margin:0 0 9px;font-size:13.5px}
   ul.watch{margin:0;padding-left:20px}
   ul.watch li{margin:0 0 6px;font-size:13px;color:var(--slate)}
+  h3.grp{margin:18px 0 8px;font-size:14.5px;color:var(--navy)}
+  .tnote{margin:8px 0 0;font-size:13.5px}
   .net{margin:14px 0 0;padding:12px 14px;background:var(--alt);border-radius:6px;font-size:13.5px}
   .net b{color:var(--navy)}
 
@@ -145,6 +148,7 @@ TEMPLATE = r"""<!DOCTYPE html>
 </head>
 <body>
 <div class="wrap">
+  <p style="margin:0 0 10px;font-size:13px"><a href="https://nmairesearch.github.io/" style="color:var(--accent);text-decoration:none">&larr; NMAI Research · research portfolio</a></p>
   <h1>AI Cost Watch</h1>
   <p class="sub" id="sub"></p>
   <p class="stamp" id="stamp"></p>
@@ -158,17 +162,17 @@ TEMPLATE = r"""<!DOCTYPE html>
   <div class="controls">
     <div class="ctl">
       <label>View</label>
-      <div class="seg" id="viewseg">
-        <button data-v="edition" class="on">By edition</button>
-        <button data-v="indicator">By indicator across editions</button>
+      <div class="seg" id="viewseg" role="group" aria-label="View">
+        <button data-v="edition" class="on" aria-pressed="true">By edition</button>
+        <button data-v="indicator" aria-pressed="false">By indicator across editions</button>
       </div>
     </div>
     <div class="ctl" id="editionctl">
       <label>Edition</label>
-      <div class="seg" id="editionseg"></div>
+      <div class="seg" id="editionseg" role="group" aria-label="Edition"></div>
     </div>
     <div class="ctl hide" id="indicatorctl">
-      <label>Indicator</label>
+      <label for="indsel">Indicator</label>
       <select id="indsel"></select>
     </div>
   </div>
@@ -198,11 +202,18 @@ $('#stamp').innerHTML = 'Series concept DOI (always resolves to the latest issue
   + '<br><span style="font-style:italic">AI disclosure: the research is the author&#39;s; this text was drafted with AI assistance and reviewed by the author. The model, and the conflict it creates, are named in the Conflict of interest section of the linked issue.</span>';
 
 // signal spine
-const anyTrig = DATA.issues.some(i => i.trigger);
-$('#sigtxt').textContent = anyTrig ? 'TRIGGER FIRED' : 'Expansion, no trigger';
-if (anyTrig){ $('#sigval').style.color = 'var(--bad)'; $('#sigval').querySelector('.dot').style.background = 'var(--bad)'; }
+const newest = DATA.issues[DATA.issues.length - 1];
+const fired = DATA.issues.filter(i => i.trigger).map(i => i.n);
+$('#sigtxt').textContent = newest.status.charAt(0) + newest.status.slice(1).toLowerCase()
+  + (newest.trigger ? ', trigger fired' : ', no trigger');
+if (newest.trigger){ $('#sigval').style.color = 'var(--bad)'; $('#sigval').querySelector('.dot').style.background = 'var(--bad)'; }
 $('#signote').innerHTML = '<b>' + esc(DATA.series.signal_name) + '.</b> ' + esc(DATA.series.signal_note)
-  + ' Read across ' + DATA.issues.length + ' issues to date.';
+  + (fired.length ? ' It fired in Issue ' + fired.join(', ') + '. ' : ' It has not fired in the records read for any issue to date. ')
+  + esc(DATA.series.signal_limit) + ' Read across ' + DATA.issues.length + ' issues to date.';
+
+// the chosen button of a group, by colour and for screen readers
+const press = (seg, b) => seg.querySelectorAll('button').forEach(x => {
+  x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); });
 
 // edition buttons
 const eseg = $('#editionseg');
@@ -210,31 +221,35 @@ DATA.issues.forEach((it, ix) => {
   const b = document.createElement('button');
   b.textContent = 'Issue ' + it.n;
   b.dataset.ix = ix;
-  if (ix === DATA.issues.length - 1) b.classList.add('on');
-  b.onclick = () => { eseg.querySelectorAll('button').forEach(x=>x.classList.remove('on')); b.classList.add('on'); renderEdition(ix); };
+  b.onclick = () => { press(eseg, b); renderEdition(ix); };
   eseg.appendChild(b);
+  if (ix === DATA.issues.length - 1) press(eseg, b);
 });
 
 function renderEdition(ix){
   const it = DATA.issues[ix];
-  const badge = it.trigger ? '<span class="badge trig">'+esc(it.status)+'</span>'
+  const badge = it.trigger ? '<span class="badge trig">'+esc(it.status)+' &middot; trigger fired</span>'
                            : '<span class="badge exp">'+esc(it.status)+' &middot; no trigger</span>';
   let h = '<div class="card"><div class="head">';
   h += '<h2>Issue ' + it.n + ': ' + esc(it.week) + badge + '</h2>';
-  h += '<div class="meta">Published ' + esc(it.pub) + ' &middot; <a href="' + doiUrl(it.doi)
+  h += '<div class="meta">Published ' + esc(it.pub) + ' &middot; The figures and their sources are in the paper: <a href="' + doiUrl(it.doi)
      + '" target="_blank" rel="noopener">' + esc(it.doi) + '</a></div>';
   h += '</div><div class="body">';
   h += '<p class="thread">' + esc(it.thread) + '</p>';
   (it.tables || []).forEach(t => {
     const side = i => t.right.includes(i) ? ' class="num"' : '';
-    h += '<div class="subh">' + esc(t.title) + '</div><table class="price' + (t.columns.length > 4 ? ' stack' : '') + '"><thead><tr>'
+    h += '<div class="subh">' + esc(t.title) + '</div>' + (t.lead ? '<p class="tnote">' + esc(t.lead) + '</p>' : '') + '<table class="price' + (t.columns.length > 4 ? ' stack' : '') + '"><thead><tr>'
        + t.columns.map((c, i) => '<th' + side(i) + '>' + esc(c) + '</th>').join('') + '</tr></thead><tbody>';
     t.rows.forEach(r => h += '<tr>' + r.map((c, i) => '<td' + side(i) + ' data-label="' + esc(t.columns[i]) + '"><span>' + esc(c) + '</span></td>').join('') + '</tr>');
     h += '</tbody></table>';
+    (t.notes || []).forEach(n => h += '<p class="tnote">' + esc(n) + '</p>');
   });
-  h += '<div class="subh">What moved</div><ul class="dev">';
-  it.developments.forEach(d => h += '<li>' + esc(d) + '</li>');
-  h += '</ul>';
+  h += '<div class="subh">What moved</div>';
+  let from = 0;
+  (it.sections || [{points: it.developments.length}]).forEach(s => {
+    if (s.title) h += '<h3 class="grp">' + esc(s.title) + '</h3>';
+    h += '<ul class="dev">' + it.developments.slice(from, from += s.points).map(d => '<li>' + esc(d) + '</li>').join('') + '</ul>';
+  });
   h += '<div class="net"><b>Net read.</b> ' + esc(it.net_read) + '</div>';
   h += '<div class="subh">Indicators watched next</div><ul class="watch">';
   it.watching.forEach(w => h += '<li>' + esc(w) + '</li>');
@@ -245,7 +260,7 @@ function renderEdition(ix){
 // indicator select
 const isel = $('#indsel');
 DATA.indicators.forEach((ind, ix) => {
-  const o = document.createElement('option'); o.value = ix; o.textContent = ind.name; isel.appendChild(o);
+  const o = document.createElement('option'); o.value = ix; o.textContent = ind.name + ' (last: Issue ' + Math.max(...ind.readings.map(r => r.issue)) + ')'; isel.appendChild(o);
 });
 isel.onchange = () => renderIndicator(+isel.value);
 
@@ -274,7 +289,7 @@ function renderIndicator(ix){
 // view toggle
 $('#viewseg').querySelectorAll('button').forEach(b => {
   b.onclick = () => {
-    $('#viewseg').querySelectorAll('button').forEach(x=>x.classList.remove('on')); b.classList.add('on');
+    press($('#viewseg'), b);
     const ed = b.dataset.v === 'edition';
     $('#editionview').classList.toggle('hide', !ed);
     $('#indicatorview').classList.toggle('hide', ed);
@@ -284,8 +299,8 @@ $('#viewseg').querySelectorAll('button').forEach(b => {
 });
 
 $('#foot').innerHTML = '<b>Method.</b> Each edition is a frozen, dated note; every figure is sourced in the '
-  + 'linked paper and stated at its true tier (vendor claims labelled by the seller\'s business model, not treated as findings). '
-  + 'This front-end embeds the frozen dataset verbatim and is regenerated by <code>build.py</code>; the citable record is the Zenodo DOI per issue, '
+  + 'linked paper and marked by the kind of source (vendor claims labelled by the seller\'s business model, not treated as findings). '
+  + 'This page is made by <code>build.py</code> from <code>costwatch.json</code>; the citable record is the Zenodo DOI per issue, '
   + 'and the series concept DOI above always resolves to the latest. '
   + '<br><b>Conflict of interest.</b> The series is produced with assistance from an Anthropic model, and Anthropic is among the companies it tracks '
   + '(Claude pricing, run-rate revenue, the S-1, the Fable/Mythos suspension, custom-chip talks). For Issue 7, models from OpenAI and Google also helped. That issue compares the subscriptions and prices of all three companies with those of others, and a Claude model measured a Claude plan and two ChatGPT plans for it. Any reading that touches Anthropic is non-neutral; '
@@ -308,6 +323,9 @@ renderIndicator(0);
 """
 
 def main():
+    for it in DATA["issues"]:
+        if "sections" in it and sum(s["points"] for s in it["sections"]) != len(it["developments"]):
+            raise SystemExit(f"Issue {it['n']}: the points under 'sections' do not add up to its developments")
     html = TEMPLATE.replace("__DATA__", json.dumps(DATA, ensure_ascii=False))
     out = HERE / "index.html"
     out.write_text(html, encoding="utf-8")
