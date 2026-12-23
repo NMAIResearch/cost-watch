@@ -16,7 +16,7 @@ Two views of the same data:
 - **By issue**: pick an issue and read its signal status, the month's developments, the net read, and the indicators it flagged to watch next. Each issue links to its own citable Zenodo record.
 - **By indicator across issues**: pick a tracked indicator (the core capex-guidance signal, the frontier-to-floor price spread, capex intensity, the token-expenditure index, PJM announced-vs-delivered power, and others) and see its readings. Not every indicator is read in every issue; the list shows the last reading.
 
-The spine of the series is one signal: a cut in the Big Four's forward capital-expenditure guidance that the company itself puts down to weaker demand. We have not seen it in the records read for any issue so far. For Issue 7, Amazon's October call could not be opened.
+The spine of the series is one signal: a cut in the Big Four's forward capital-expenditure guidance that the company itself puts down to weaker demand. It has not been seen in the records read for any issue so far. For Issue 7, Amazon's October call could not be opened.
 
 ## Files
 

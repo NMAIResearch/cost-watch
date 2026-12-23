@@ -209,7 +209,7 @@ $('#sigtxt').textContent = newest.status.charAt(0) + newest.status.slice(1).toLo
   + (newest.trigger ? ', trigger fired' : ', no trigger');
 if (newest.trigger){ $('#sigval').style.color = 'var(--bad)'; $('#sigval').querySelector('.dot').style.background = 'var(--bad)'; }
 $('#signote').innerHTML = '<b>' + esc(DATA.series.signal_name) + '.</b> ' + esc(DATA.series.signal_note)
-  + (fired.length ? ' We saw it in Issue ' + fired.join(', ') + '. ' : ' We have not seen it in the records read for any issue so far. ')
+  + (fired.length ? ' It was seen in Issue ' + fired.join(', ') + '. ' : ' It has not been seen in the records read for any issue so far. ')
   + esc(DATA.series.signal_limit || '') + ' Read across ' + DATA.issues.length + ' issues to date.';
 
 // the chosen button of a group, by colour and for screen readers
