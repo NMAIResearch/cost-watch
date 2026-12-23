@@ -40,6 +40,7 @@ To add the next issue: append it to `"issues"` in `costwatch.json`, add its read
 - **Cheapest open-weight model:** the step from $0.87 to $0.28 is a change of model, not a price cut.
 - **Core signal, Issue 6:** three of the four companies had reported, not all four.
 - **AI spend survey, Issue 3:** the 98% are practitioners, not enterprises.
+- **Issue 1:** DeepSeek's $0.87 is about 1/29th of the price of Claude Opus 4.7 ($25 per million output tokens), not 1/17th. The price spread for that issue, 17 to 34 times, starts at about 29.
 - **Issue 3:** a note on the price of DeepSeek V4-Pro.
 - **Issue 5:** the point on the METR trial now gives the figure behind the 39-point gap.
 

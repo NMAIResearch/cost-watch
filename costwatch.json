@@ -22,7 +22,7 @@
         "Big Four/Five 2026 capex guides sum to roughly $660-725B, at utility-grade intensity on software-grade balance sheets (Meta ~54%, Microsoft ~47%, Alphabet ~46% of revenue).",
         "Memory is now ~30% of hyperscaler capex (up from ~8% in 2023, SemiAnalysis); the binding constraint has migrated from logic to DRAM/HBM and power.",
         "Physical chokepoints hardened: gas turbines +195% by 2027 with ~6-year lead times (~110 GW ordered vs 60-70 GW capacity, Wood Mackenzie); PCB/substrate US output down to ~4% of world (from 30% in 2000).",
-        "DeepSeek made its V4 75% price cut permanent: $0.87 per million output tokens, open weights, roughly 1/17th of Claude Opus 4.7 and 1/34th of GPT-5.5.",
+        "DeepSeek made its V4 75% price cut permanent: $0.87 per million output tokens, open weights, roughly 1/17th of Claude Opus 4.7 and 1/34th of GPT-5.5. Note of 23 December 2026: at Anthropic's price of $25 for Claude Opus 4.7 it is about 1/29th, not 1/17th.",
         "MIT NANDA (contested but real): ~95% of enterprise generative-AI deployments show no measurable P&L return. Oracle 5-year CDS spread roughly tripled in H2 2025 on OpenAI concentration.",
         "The honest other side: revenue is real and growing (Anthropic ~$30B, OpenAI ~$24-25B annualized run-rates); LBNL/DOE sizes datacentre load at 4.4% of US electricity in 2023 and warns forecasts 'consistently overestimate'."
       ],
@@ -647,7 +647,7 @@
         {
           "issue": 1,
           "value": "~17-34x",
-          "note": "output price of DeepSeek V4 ($0.87), set against Opus 4.7 / GPT-5.5"
+          "note": "output price of DeepSeek V4 ($0.87), set against Opus 4.7 / GPT-5.5. Note of 23 December 2026: the 17 should be about 29, as Opus 4.7 costs $25"
         },
         {
           "issue": 3,
