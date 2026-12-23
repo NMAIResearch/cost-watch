@@ -67,7 +67,7 @@
       "developments": [
         "Gartner puts 2026 worldwide AI spending at ~$2.59T (~+47% YoY). Apollo's Slok notes a token-expenditure index has roughly doubled since late 2025 even as the per-token price fell ~90% since 2023, the Jevons pattern in two numbers.",
         "FinOps Foundation 2026: the share of practitioners responsible for managing AI spend rose from ~31% (2025) to ~98% (2026), and ~73% of enterprises found AI costs exceeded original projections.",
-        "The per-token price kept falling, led from the open-weight side: DeepSeek V4-Flash ~$0.14/$0.28 input/output, V4-Pro ~$1.74/$3.48, Mistral Medium 3.5 ~$1.50/$7.50, roughly a 25x spread across tiers.",
+        "The per-token price kept falling, led from the open-weight side: DeepSeek V4-Flash ~$0.14/$0.28 input/output, V4-Pro ~$1.74/$3.48, Mistral Medium 3.5 ~$1.50/$7.50, roughly a 25x spread across tiers. Note of 23 December 2026: the V4-Pro price given here was probably the one before the 75% cut that Issue 1 reports. DeepSeek's price page showed $0.435/$0.87 on 30 July.",
         "Model-routing is now a standard cost lever: RouteLLM (ICLR 2025) reports ~85% cost reduction at ~95% of flagship quality.",
         "The hardware cost beneath the price moved the other way: Micron fiscal-Q3 revenue ~$41.46B at ~84.6% gross margin, HBM sold out for 2026, filling only ~50-66% of demand. Memory ~30% of hyperscaler capex.",
         "NVIDIA states its Rubin platform targets a ~10x reduction in inference token cost versus Blackwell, a route by which the floor could fall through engineering rather than a pricing-support unwind."
@@ -118,7 +118,7 @@
         "The Silicon Data token-expenditure index (SDLLMTK, Bloomberg) rose into a mid-May peak as users traded up into frontier models, then fell ~20% as they rotated toward cheaper and open-weight ones, and has since stagnated.",
         "The frontier-to-floor spread widened to roughly 446-fold: from DeepSeek V4 at ~$0.28 per million output tokens to Claude Mythos 5 at ~$125. Moonshot's Kimi K3 (16 July) matches Claude Opus 4.8 on the Intelligence Index at $3 per million input tokens, with open weights.",
         "Allianz flags the gap between AI investment and AI-related sales at ~46%, wider than the ~32% gap at the 2001 telecom peak; hyperscaler capex runs at ~45-57% of revenue and exceeds internal cash, pushing the build onto the debt markets.",
-        "The motive-neutral output anchor is a METR randomised trial: experienced developers were ~19% slower with early-2025 AI, forecasting a 24% speed-up (a ~39-point perception gap). A February 2026 update estimated the same developers ~18% faster a year on: the effect is learning-gated and badly mis-perceived, not a fixed tax.",
+        "The motive-neutral output anchor is a METR randomised trial: experienced developers were ~19% slower with early-2025 AI. They had forecast a 24% speed-up, and afterwards still thought that AI had made them about 20% faster (a ~39-point gap between belief and result). A February 2026 update estimated the same developers ~18% faster a year on: the effect is learning-gated and badly mis-perceived, not a fixed tax.",
         "The primary, motive-neutral anchor: a Federal Reserve (Atlanta/Richmond) and Duke paper (NBER w34984, ~750 executives) measured 2025 AI labour-productivity gains at ~0.4% in low-skill services and ~0.8% in high-skill services and finance: real, positive, small, and slower than the spend.",
         "Vendor-churn evidence points the same way but sits at motive-tier 5 (each firm sells the tooling that finds the rework): Entelligence's $0.18-reaches-production split, Faros churn +861% with genuine throughput gains alongside. Directional, not settled magnitudes.",
         "Aggregate bill rises regardless: Gartner puts 2026 worldwide IT spending at ~$6.31T (+13.5%), Goldman projects ~24x token consumption by 2030 (Jevons). IBM's worst day on record (14 July, -25%) shows AI hardware spend crowding out software and consulting budgets."
@@ -531,7 +531,7 @@
         {
           "issue": 6,
           "value": "no trigger",
-          "note": "first testable quarter; none of the four conceded a demand-led cut"
+          "note": "first testable quarter; none of the three that had reported (Alphabet, Microsoft, Meta) conceded a demand-led cut; Amazon reported after the issue's cut-off"
         },
         {
           "issue": 7,
@@ -592,12 +592,12 @@
     {
       "name": "Cheapest open-weight inference floor",
       "unit": "USD / million output tokens",
-      "note": "The open-weight price floor that frontier list prices are measured against.",
+      "note": "The open-weight price floor that frontier list prices are measured against. The model changes: Issue 1 gives DeepSeek V4-Pro, the later issues V4-Flash. So the step from $0.87 to $0.28 is not a price cut.",
       "readings": [
         {
           "issue": 1,
           "value": "$0.87",
-          "note": "DeepSeek V4, 75% cut made permanent"
+          "note": "DeepSeek V4-Pro, 75% cut made permanent"
         },
         {
           "issue": 3,
@@ -607,34 +607,34 @@
         {
           "issue": 5,
           "value": "~$0.28",
-          "note": "DeepSeek V4, floor of a 446x spread"
+          "note": "DeepSeek V4 (the V4-Flash price), floor of a 446x spread"
         }
       ]
     },
     {
       "name": "Frontier-to-floor price spread",
       "unit": "multiple",
-      "note": "The ratio between the most expensive frontier model and the open-weight floor. A widening spread is the backdrop to model-routing.",
+      "note": "The most expensive model against the cheapest, as each issue measured it. The models and the basis change: Issues 1 and 5 name output prices, Issues 3 and 4 input prices. So this is not a trend. Issue 7 measures the spread in another way; see its points on prices.",
       "readings": [
         {
           "issue": 1,
           "value": "~17-34x",
-          "note": "DeepSeek vs Opus 4.7 / GPT-5.5"
+          "note": "output price of DeepSeek V4 ($0.87), set against Opus 4.7 / GPT-5.5"
         },
         {
           "issue": 3,
           "value": "~25x",
-          "note": "across tiers"
+          "note": "input price, across tiers: for example ~$5 against ~$0.20"
         },
         {
           "issue": 4,
           "value": "~100x",
-          "note": "~$10 top to free self-host"
+          "note": "input price: ~$10 at the top against free to self-host, so not a true ratio"
         },
         {
           "issue": 5,
           "value": "~446x",
-          "note": "$0.28 to Claude Mythos 5 ~$125"
+          "note": "output price: $0.28 (DeepSeek V4) against ~$125 (Claude Mythos 5)"
         }
       ]
     },
@@ -686,13 +686,13 @@
     },
     {
       "name": "FinOps / cost-overrun signal",
-      "unit": "% of enterprises",
+      "unit": "% (group named in each reading)",
       "note": "How widely AI spend has become a managed cost problem, and how often it overruns.",
       "readings": [
         {
           "issue": 3,
-          "value": "98% manage AI spend",
-          "note": "up from 31% in 2025; 73% overran projections"
+          "value": "98% of practitioners manage AI spend",
+          "note": "up from 31% in 2025; 73% of enterprises found costs above projections (FinOps Foundation)"
         }
       ]
     },
