@@ -7,7 +7,7 @@ Issue 7 compares AI subscriptions on price, limits and value. Its page shows two
 **Live:** https://nmairesearch.github.io/cost-watch/
 **Series concept DOI (always the latest issue):** [10.5281/zenodo.20541643](https://doi.org/10.5281/zenodo.20541643)
 
-*AI disclosure: the research is the author's; this text was drafted with AI assistance and reviewed by the author. The model, and the conflict it creates, are named in the Conflict of interest section of the linked issue.*
+*AI disclosure: this text was drafted with AI assistance. The author directed the work and approved this version for release. The model, and the conflict it creates, are named in the Conflict of interest section of the linked issue.*
 
 ## What it does
 
