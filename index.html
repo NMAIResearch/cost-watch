@@ -191,7 +191,7 @@ $('#sigtxt').textContent = newest.status.charAt(0) + newest.status.slice(1).toLo
 if (newest.trigger){ $('#sigval').style.color = 'var(--bad)'; $('#sigval').querySelector('.dot').style.background = 'var(--bad)'; }
 $('#signote').innerHTML = '<b>' + esc(DATA.series.signal_name) + '.</b> ' + esc(DATA.series.signal_note)
   + (fired.length ? ' It fired in Issue ' + fired.join(', ') + '. ' : ' It has not fired in the records read for any issue to date. ')
-  + esc(DATA.series.signal_limit) + ' Read across ' + DATA.issues.length + ' issues to date.';
+  + esc(DATA.series.signal_limit || '') + ' Read across ' + DATA.issues.length + ' issues to date.';
 
 // the chosen button of a group, by colour and for screen readers
 const press = (seg, b) => seg.querySelectorAll('button').forEach(x => {
