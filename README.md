@@ -1,8 +1,8 @@
 # AI Cost Watch: interactive tool
 
-An interactive front-end over the *AI Cost Watch* series: a recurring, dated note on the unit economics of the AI buildout, tracking whether its cost and demand assumptions are holding. Each issue states a falsifiable forward call.
+A web page that follows what AI costs and whether demand carries the spending. It is for people choosing an AI plan, developers comparing model prices, and readers who follow the big spenders. Open the live page below, or open `index.html`; there is nothing to install.
 
-Issue 7 compares AI subscriptions on price, limits and value. Its page shows two tables: ten plans of Anthropic, Google and OpenAI, and the cost of an agent's day and of 1,000 single requests on the models of ten companies.
+Issue 7 compares AI subscriptions on price, limits and value. Its page shows two tables: ten plans of Anthropic, Google and OpenAI, and the cost of an agent's day and of 1,000 single requests on 27 models of ten companies. For the same 1,000 requests, the dearest of these models costs about 122 times as much as the cheapest.
 
 **Live:** https://nmairesearch.github.io/cost-watch/
 **Series concept DOI (always the latest issue):** [10.5281/zenodo.20541643](https://doi.org/10.5281/zenodo.20541643)
@@ -11,17 +11,17 @@ Issue 7 compares AI subscriptions on price, limits and value. Its page shows two
 
 ## What it does
 
-Two views over the same frozen dataset:
+Two views of the same data:
 
 - **By edition**: pick an issue and read its signal status, the month's developments, the net read, and the indicators it flagged to watch next. Each edition links to its own citable Zenodo record.
-- **By indicator across editions**: pick a tracked indicator (the core capex-guidance signal, the frontier-to-floor price spread, capex intensity, the token-expenditure index, PJM announced-vs-delivered power, and others) and see how it moved issue to issue.
+- **By indicator across editions**: pick a tracked indicator (the core capex-guidance signal, the frontier-to-floor price spread, capex intensity, the token-expenditure index, PJM announced-vs-delivered power, and others) and see its readings. Not every indicator is read in every issue; the list shows the last reading.
 
-The spine of the series is one signal: a cut in the Big Four's forward capital-expenditure guidance that the company itself puts down to weaker demand. It has not fired in any issue to date. The tool makes that monitoring log legible at a glance.
+The spine of the series is one signal: a cut in the Big Four's forward capital-expenditure guidance that the company itself puts down to weaker demand. It has not fired in the records read for any issue to date. For Issue 7, Amazon's October call could not be opened.
 
 ## Files
 
-- `costwatch.json`: the frozen dataset, with the issues (status, developments, net read, watch list) and the tracked indicators with their per-issue readings.
-- `build.py`: regenerates `index.html` from `costwatch.json` (standard library only, no dependencies).
+- `costwatch.json`: the data, with the issues (status, developments, net read, watch list) and the tracked indicators with their per-issue readings.
+- `build.py`: regenerates `index.html` from `costwatch.json` (standard library only, no dependencies). The texts on method, disclosure and conflict of interest are in this file.
 - `index.html`: the self-contained, dependency-free page (data embedded verbatim).
 
 ## Reproduce / update
@@ -30,8 +30,19 @@ The spine of the series is one signal: a cut in the Big Four's forward capital-e
 python3 build.py
 ```
 
-To add the next issue: append one object to `"issues"` in `costwatch.json`, add any new `"readings"` to the indicators, and re-run `build.py`. Nothing else changes. Issue 7 follows the October reports.
+To add the next issue: append it to `"issues"` in `costwatch.json`, add its readings to the indicators, update `"signal_note"` and `"signal_limit"` under `"series"`, and check the conflict text in `build.py` and this README. Then run `build.py`.
+
+## Corrections
+
+23 December 2026. The figures of the papers stay as published; the page now explains some of them better.
+
+- **Price spread:** each reading names its basis. The readings are not a trend.
+- **Cheapest open-weight model:** the step from $0.87 to $0.28 is a change of model, not a price cut.
+- **Core signal, Issue 6:** three of the four companies had reported, not all four.
+- **AI spend survey, Issue 3:** the 98% are practitioners, not enterprises.
+- **Issue 3:** a note on the price of DeepSeek V4-Pro.
+- **Issue 5:** the point on the METR trial now gives the figure behind the 39-point gap.
 
 ## Notes
 
-Every figure is sourced in the linked paper and stated at its true tier: vendor claims are labelled by the seller's business model, not treated as findings. Conflict of interest: the series is produced with assistance from an Anthropic model, and Anthropic is among the companies it tracks, so any reading that touches Anthropic is non-neutral and primary or vendor-independent sources are preferred. For Issue 7, models from OpenAI and Google also helped. That issue compares the subscriptions and prices of all three companies with those of others, and a Claude model measured a Claude plan and two ChatGPT plans for it. Independent analysis, not investment advice. CC BY 4.0.
+Every figure is sourced in the linked paper and marked by the kind of source: vendor claims are labelled by the seller's business model, not treated as findings. Conflict of interest: the series is produced with assistance from an Anthropic model, and Anthropic is among the companies it tracks, so any reading that touches Anthropic is non-neutral and primary or vendor-independent sources are preferred. For Issue 7, models from OpenAI and Google also helped. That issue compares the subscriptions and prices of all three companies with those of others, and a Claude model measured a Claude plan and two ChatGPT plans for it. Independent analysis, not investment advice. CC BY 4.0.
