@@ -4,6 +4,9 @@ build.py - regenerate index.html for the AI Cost Watch interactive tool.
 
 Reads costwatch.json and writes a single self-contained,
 dependency-free index.html with the data embedded verbatim. Standard library only.
+The head, the foot and the newest issue also stand in the page as plain HTML, so that it can be
+read without scripts, by a person or by an AI assistant. render_issue() below and renderEdition()
+in the page's script write the same HTML: change both or neither.
 
 Usage (run in your terminal):
   python3 build.py
@@ -12,7 +15,7 @@ To add the next issue: append it to "issues" in costwatch.json, add its readings
 the indicators, update "signal_note" and "signal_limit" under "series", and check the
 conflict text in this file and the README. Then run this script.
 """
-import json, pathlib
+import html, json, pathlib
 
 HERE = pathlib.Path(__file__).resolve().parent
 DATA = json.loads((HERE / "costwatch.json").read_text(encoding="utf-8"))
@@ -23,6 +26,10 @@ TEMPLATE = r"""<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI Cost Watch (interactive)</title>
+<meta name="description" content="__DESCRIPTION__">
+<link rel="canonical" href="https://nmairesearch.com/cost-watch/">
+<link rel="alternate" type="application/json" href="costwatch.json" title="The data of all issues">
+<script type="application/ld+json">__LD__</script>
 <style>
   html[data-theme="light"] {
     --fill: #1a365d;
@@ -151,13 +158,13 @@ TEMPLATE = r"""<!DOCTYPE html>
 <div class="wrap">
   <p style="margin:0 0 10px;font-size:13px"><a href="https://nmairesearch.github.io/" style="color:var(--accent);text-decoration:none">&larr; NMAI Research · research portfolio</a></p>
   <h1>AI Cost Watch</h1>
-  <p class="sub" id="sub"></p>
-  <p class="stamp" id="stamp"></p>
+  <p class="sub" id="sub">__SUBTITLE__</p>
+  <p class="stamp" id="stamp">Series concept DOI (always resolves to the latest issue): <a href="__CONCEPT_URL__" target="_blank" rel="noopener">__CONCEPT__</a> &middot; __AUTHOR__ &middot; ORCID <a href="https://orcid.org/__ORCID__" target="_blank" rel="noopener">__ORCID__</a> &middot; CC BY 4.0<br><span style="font-style:italic">AI disclosure: this text was drafted with AI assistance. The author directed the work and approved this version for release. The model, and the conflict it creates, are named in the Conflict of interest section of the linked issue.</span></p>
 
   <div class="signal">
     <span class="lab">Signal</span>
-    <span class="val" id="sigval"><span class="dot"></span><span id="sigtxt"></span></span>
-    <span class="note" id="signote"></span>
+    <span class="val" id="sigval"__SIGNAL_STYLE__><span class="dot"__DOT_STYLE__></span><span id="sigtxt">__SIGNAL__</span></span>
+    <span class="note" id="signote">__SIGNAL_NOTE__</span>
   </div>
 
   <div class="controls">
@@ -178,10 +185,10 @@ TEMPLATE = r"""<!DOCTYPE html>
     </div>
   </div>
 
-  <div id="editionview"></div>
+  <div id="editionview">__NEWEST_ISSUE__</div>
   <div id="indicatorview" class="hide"></div>
 
-  <div class="foot" id="foot"></div>
+  <div class="foot" id="foot"><b>Method.</b> Each issue has a date, and its paper stays as published. Notes added later inside an issue carry their own date; every figure is sourced in the linked paper and marked by the kind of source (vendor claims labelled by the seller's business model, not treated as findings). This page is made by <code>build.py</code> from <a href="costwatch.json" style="color:var(--accent)"><code>costwatch.json</code></a>, which holds the data of all issues; the citable record is the Zenodo DOI per issue, and the series concept DOI above always resolves to the latest. <br><b>Conflict of interest.</b> The series is produced with assistance from an Anthropic model, and Anthropic is among the companies it tracks (Claude pricing, run-rate revenue, the S-1, the Fable/Mythos suspension, custom-chip talks). For Issue 7, models from OpenAI and Google also helped. That issue compares the subscriptions and prices of all three companies with those of others, and a Claude model measured a Claude plan and two ChatGPT plans for it. Any reading that touches Anthropic is non-neutral; primary and vendor-independent sources are preferred. This is independent analysis, not investment advice.</div>
 </div>
 
 <script>
@@ -189,28 +196,6 @@ const DATA = __DATA__;
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 const doiUrl = d => 'https://doi.org/' + String(d).replace(/^10\.5281\/zenodo\./i,'10.5281/zenodo.');
-
-// header
-$('#sub').textContent = DATA.series.subtitle;
-$('#stamp').innerHTML = 'Series concept DOI (always resolves to the latest issue): '
-  + '<a href="' + doiUrl(DATA.series.concept_doi) + '" target="_blank" rel="noopener">'
-  + esc(DATA.series.concept_doi) + '</a> &middot; ' + esc(DATA.series.author)
-  + ' &middot; ORCID <a href="https://orcid.org/' + esc(DATA.series.orcid)
-  + '" target="_blank" rel="noopener">' + esc(DATA.series.orcid) + '</a> &middot; CC BY 4.0'
-  /* ⛔ The apostrophe in "author&#39;s" MUST stay an HTML entity. Written literally it closes
-     this single-quoted JS string, the whole script block fails to parse, and the page renders
-     as an empty shell: no subtitle, no signal text, no edition buttons, no cards. */
-  + '<br><span style="font-style:italic">AI disclosure: this text was drafted with AI assistance. The author directed the work and approved this version for release. The model, and the conflict it creates, are named in the Conflict of interest section of the linked issue.</span>';
-
-// signal spine
-const newest = DATA.issues[DATA.issues.length - 1];
-const fired = DATA.issues.filter(i => i.trigger).map(i => i.n);
-$('#sigtxt').textContent = newest.status.charAt(0) + newest.status.slice(1).toLowerCase()
-  + (newest.trigger ? ', trigger fired' : ', no trigger');
-if (newest.trigger){ $('#sigval').style.color = 'var(--bad)'; $('#sigval').querySelector('.dot').style.background = 'var(--bad)'; }
-$('#signote').innerHTML = '<b>' + esc(DATA.series.signal_name) + '.</b> ' + esc(DATA.series.signal_note)
-  + (fired.length ? ' It was seen in Issue ' + fired.join(', ') + '. ' : ' It has not been seen in the records read for any issue so far. ')
-  + esc(DATA.series.signal_limit || '') + ' Read across ' + DATA.issues.length + ' issues to date.';
 
 // the chosen button of a group, by colour and for screen readers
 const press = (seg, b) => seg.querySelectorAll('button').forEach(x => {
@@ -299,14 +284,6 @@ $('#viewseg').querySelectorAll('button').forEach(b => {
   };
 });
 
-$('#foot').innerHTML = '<b>Method.</b> Each issue has a date, and its paper stays as published. Notes added later inside an issue carry their own date; every figure is sourced in the '
-  + 'linked paper and marked by the kind of source (vendor claims labelled by the seller\'s business model, not treated as findings). '
-  + 'This page is made by <code>build.py</code> from <code>costwatch.json</code>; the citable record is the Zenodo DOI per issue, '
-  + 'and the series concept DOI above always resolves to the latest. '
-  + '<br><b>Conflict of interest.</b> The series is produced with assistance from an Anthropic model, and Anthropic is among the companies it tracks '
-  + '(Claude pricing, run-rate revenue, the S-1, the Fable/Mythos suspension, custom-chip talks). For Issue 7, models from OpenAI and Google also helped. That issue compares the subscriptions and prices of all three companies with those of others, and a Claude model measured a Claude plan and two ChatGPT plans for it. Any reading that touches Anthropic is non-neutral; '
-  + 'primary and vendor-independent sources are preferred. This is independent analysis, not investment advice.';
-
 // initial paint
 renderEdition(DATA.issues.length - 1);
 renderIndicator(0);
@@ -323,13 +300,82 @@ renderIndicator(0);
 </html>
 """
 
+esc = lambda s: html.escape(str(s), quote=False)
+doi_url = lambda d: "https://doi.org/" + d
+
+
+def render_issue(it):
+    """One issue as HTML: the same as renderEdition() in the page's script."""
+    badge = (f'<span class="badge trig">{esc(it["status"])} &middot; trigger fired</span>' if it["trigger"]
+             else f'<span class="badge exp">{esc(it["status"])} &middot; no trigger</span>')
+    h = ['<div class="card"><div class="head">', f'<h2>Issue {it["n"]}: {esc(it["week"])}{badge}</h2>',
+         f'<div class="meta">Published {esc(it["pub"])} &middot; The figures and their sources are in the paper: '
+         f'<a href="{doi_url(it["doi"])}" target="_blank" rel="noopener">{esc(it["doi"])}</a></div>',
+         '</div><div class="body">', f'<p class="thread">{esc(it["thread"])}</p>']
+    for t in it.get("tables", []):
+        side = lambda i: ' class="num"' if i in t["right"] else ""
+        h.append(f'<div class="subh">{esc(t["title"])}</div>'
+                 + (f'<p class="tnote">{esc(t["lead"])}</p>' if t.get("lead") else "")
+                 + f'<table class="price{" stack" if len(t["columns"]) > 4 else ""}"><thead><tr>'
+                 + "".join(f"<th{side(i)}>{esc(c)}</th>" for i, c in enumerate(t["columns"])) + "</tr></thead><tbody>")
+        for r in t["rows"]:
+            h.append("<tr>" + "".join(f'<td{side(i)} data-label="{esc(t["columns"][i])}"><span>{esc(c)}</span></td>'
+                                      for i, c in enumerate(r)) + "</tr>")
+        h.append("</tbody></table>" + "".join(f'<p class="tnote">{esc(n)}</p>' for n in t.get("notes", [])))
+    h.append('<div class="subh">What moved</div>')
+    start = 0
+    for s in it.get("sections") or [{"points": len(it["developments"])}]:
+        if s.get("title"):
+            h.append(f'<h3 class="grp">{esc(s["title"])}</h3>')
+        h.append('<ul class="dev">' + "".join(f"<li>{esc(d)}</li>" for d in it["developments"][start:start + s["points"]]) + "</ul>")
+        start += s["points"]
+    h.append(f'<div class="net"><b>Net read.</b> {esc(it["net_read"])}</div>'
+             '<div class="subh">Indicators watched next</div><ul class="watch">'
+             + "".join(f"<li>{esc(w)}</li>" for w in it["watching"]) + "</ul></div></div>")
+    return "".join(h)
+
+
 def main():
     for it in DATA["issues"]:
         if "sections" in it and sum(s["points"] for s in it["sections"]) != len(it["developments"]):
             raise SystemExit(f"Issue {it['n']}: the points under 'sections' do not add up to its developments")
-    html = TEMPLATE.replace("__DATA__", json.dumps(DATA, ensure_ascii=False))
+    s, issues = DATA["series"], DATA["issues"]
+    newest, fired = issues[-1], [str(i["n"]) for i in issues if i["trigger"]]
+    bad = newest["trigger"]
+    description = (f'What AI costs: subscriptions, model prices and the spending behind them. Issue {newest["n"]}, '
+                   f'{newest["week"][0].lower() + newest["week"][1:]}, with price tables, sources and the data of all issues.')
+    ld = {"@context": "https://schema.org", "@type": "Dataset", "name": s["title"], "description": s["subtitle"],
+          "url": "https://nmairesearch.com/cost-watch/", "identifier": doi_url(s["concept_doi"]),
+          "version": f'Issue {newest["n"]}', "license": "https://creativecommons.org/licenses/by/4.0/",
+          "creator": {"@type": "Organization", "name": s["author"], "url": "https://nmairesearch.com/",
+                      "sameAs": f'https://orcid.org/{s["orcid"]}'},
+          "distribution": {"@type": "DataDownload", "encodingFormat": "application/json",
+                           "contentUrl": "https://nmairesearch.com/cost-watch/costwatch.json"}}
+    parts = {
+        "__DESCRIPTION__": html.escape(description),
+        "__LD__": json.dumps(ld, ensure_ascii=False).replace("<", "\\u003c"),
+        "__SUBTITLE__": esc(s["subtitle"]),
+        "__CONCEPT_URL__": doi_url(s["concept_doi"]),
+        "__CONCEPT__": esc(s["concept_doi"]),
+        "__AUTHOR__": esc(s["author"]),
+        "__ORCID__": esc(s["orcid"]),
+        "__SIGNAL_STYLE__": ' style="color:var(--bad)"' if bad else "",
+        "__DOT_STYLE__": ' style="background:var(--bad)"' if bad else "",
+        "__SIGNAL__": esc(newest["status"][0] + newest["status"][1:].lower() + (", trigger fired" if bad else ", no trigger")),
+        "__SIGNAL_NOTE__": f'<b>{esc(s["signal_name"])}.</b> {esc(s["signal_note"])}'
+                           + (f' It was seen in Issue {", ".join(fired)}. ' if fired
+                              else " It has not been seen in the records read for any issue so far. ")
+                           + f'{esc(s.get("signal_limit") or "")} Read across {len(issues)} issues to date.',
+        "__NEWEST_ISSUE__": render_issue(newest),
+        "__DATA__": json.dumps(DATA, ensure_ascii=False),
+    }
+    page = TEMPLATE
+    for name, text in parts.items():
+        if name not in page:
+            raise SystemExit(f"the template has no place for {name}")
+        page = page.replace(name, text)
     out = HERE / "index.html"
-    out.write_text(html, encoding="utf-8")
+    out.write_text(page, encoding="utf-8")
     print("wrote", out, "(", len(DATA["issues"]), "issues,", len(DATA["indicators"]), "indicators )")
 
 if __name__ == "__main__":

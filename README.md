@@ -22,7 +22,7 @@ The spine of the series is one signal: a cut in the Big Four's forward capital-e
 
 - `costwatch.json`: the data, with the issues (status, developments, net read, watch list) and the tracked indicators with their per-issue readings.
 - `build.py`: regenerates `index.html` from `costwatch.json` (standard library only, no dependencies). The texts on method, disclosure and conflict of interest are in this file.
-- `index.html`: the self-contained, dependency-free page (data embedded verbatim).
+- `index.html`: the self-contained, dependency-free page (data embedded verbatim). The newest issue also stands in it as plain HTML, so it can be read without scripts, for example by an AI assistant.
 
 ## Reproduce / update
 
