@@ -1,13 +1,17 @@
 # AI Cost Watch: interactive tool
 
-A web page that follows what AI costs and whether demand carries the spending. It is for people choosing an AI plan, developers comparing model prices, and readers who follow the big spenders. Open the live page below, or open `index.html`; there is nothing to install.
+## Summary
 
-Issue 7 compares AI subscriptions on price, limits and value. Its page shows two tables: ten plans of Anthropic, Google and OpenAI, and the cost of an agent's day and of 1,000 single requests on 27 models of ten companies. For the same 1,000 requests, the dearest of these models costs about 122 times as much as the cheapest.
+This repository holds the [AI Cost Watch interactive page](https://nmairesearch.github.io/cost-watch/) (series concept DOI [10.5281/zenodo.20541643](https://doi.org/10.5281/zenodo.20541643); latest Issue 7, 22 December 2026) tracking AI plan prices, developer model costs and whether demand supports AI infrastructure spending. Issue 7 compares AI subscriptions on price, limits and value (ten plans of Anthropic, Google and OpenAI on the page) alongside an agent's day and 1,000 single requests across 27 models of ten companies, where the dearest costs about 122 times the cheapest. No Big Four capex-guidance cut blamed on weaker demand has appeared so far (Amazon's October call could not be opened). For people picking AI plans, developers comparing API prices and readers following big spenders.
 
-**Live:** https://nmairesearch.github.io/cost-watch/
-**Series concept DOI (always the latest issue):** [10.5281/zenodo.20541643](https://doi.org/10.5281/zenodo.20541643)
+## Use
 
-*AI disclosure: this text was drafted with AI assistance. The author directed the work and approved this version for release. The model, and the conflict it creates, are named in the Conflict of interest section of the linked issue.*
+Open https://nmairesearch.github.io/cost-watch/ or local `index.html` (nothing to install). Two views cover the same data:
+
+- **By issue:** signal status, developments, net read, watch list and each issue's Zenodo link.
+- **By indicator across issues:** capex-guidance signal, frontier-to-floor price spread, capex intensity, token-expenditure index, PJM announced-vs-delivered power and others (shows the latest reading where an indicator is not read every issue).
+
+---
 
 ## Not a coder? Me neither
 
@@ -33,41 +37,52 @@ ask for passwords or keys. If you cannot open pages, tell me which one to open, 
 step. At the end, tell me in one sentence which pages you really opened.
 ```
 
-## What it does
-
-Two views of the same data:
-
-- **By issue**: pick an issue and read its signal status, the month's developments, the net read, and the indicators it flagged to watch next. Each issue links to its own citable Zenodo record.
-- **By indicator across issues**: pick a tracked indicator (the core capex-guidance signal, the frontier-to-floor price spread, capex intensity, the token-expenditure index, PJM announced-vs-delivered power, and others) and see its readings. Not every indicator is read in every issue; the list shows the last reading.
-
-The spine of the series is one signal: a cut in the Big Four's forward capital-expenditure guidance that the company itself puts down to weaker demand. It has not been seen in the records read for any issue so far. For Issue 7, Amazon's October call could not be opened.
-
 ## Files
 
-- `costwatch.json`: the data, with the issues (status, developments, net read, watch list) and the tracked indicators with their per-issue readings.
-- `build.py`: regenerates `index.html` from `costwatch.json` (standard library only, no dependencies). The texts on method, disclosure and conflict of interest are in this file.
-- `index.html`: the self-contained, dependency-free page (data embedded verbatim). The newest issue also stands in it as plain HTML, so it can be read without scripts, for example by an AI assistant.
+- `costwatch.json`: issues (status, developments, net read, watch list) and per-issue indicator readings.
+- `build.py`: builds `index.html` from `costwatch.json` (Python standard library only); holds method, disclosure and conflict texts.
+- `index.html`: self-contained page with embedded data and the latest issue in plain HTML for readers or AI tools without scripts.
 
-## Reproduce / update
+## Limits
+
+- Not every indicator is read in every issue; for Issue 7, Amazon's October call could not be opened.
+- Every figure is sourced in the linked paper and labelled by source kind (vendor claims are marked by business model, not treated as findings); readings touching tracked AI makers are non-neutral, and method/table caveats stand in `build.py` and the linked issue.
+
+## Reproduction
 
 ```
 python3 build.py
 ```
 
-To add the next issue: append it to `"issues"` in `costwatch.json`, add its readings to the indicators, update `"signal_note"` and `"signal_limit"` under `"series"`, and check the conflict text in `build.py` and this README. Then run `build.py`.
+To add an issue: append it to `"issues"` in `costwatch.json`, update indicator readings plus `"signal_note"` and `"signal_limit"` under `"series"`, check conflict text in `build.py` and this README, then run `build.py`.
 
-## Corrections
+## Changes
 
-23 December 2026. The papers stay as published. Dated notes on the page correct errors and say where two figures cannot be compared directly.
+23 December 2026 (papers stay as published; dated page notes record corrections):
 
-- **Price spread:** each reading names its basis. The readings are not a trend, and Issue 5 now says so.
-- **Cheapest open-weight model:** the step from $0.87 to $0.28 is a change of model, not a price cut.
-- **Core signal, Issue 6:** three of the four companies had reported, not all four.
-- **AI spend survey, Issue 3:** the 98% are practitioners, not enterprises.
-- **Issue 1:** DeepSeek's $0.87 is about 1/29th of the price of Claude Opus 4.7 ($25 per million output tokens), not 1/17th. The price spread for that issue, 17 to 34 times, starts at about 29.
-- **Issue 3:** a note on the price of DeepSeek V4-Pro.
-- **Issue 5:** the point on the METR trial now gives the figure behind the 39-point gap.
+- **Price spread:** each reading names its basis and is not a trend (noted in Issue 5).
+- **Cheapest open-weight model:** $0.87 to $0.28 reflects a model change, not a price cut.
+- **Core signal (Issue 6):** three of four companies had reported, not all four.
+- **AI spend survey (Issue 3):** the 98% are practitioners, not enterprises.
+- **Issue 1:** DeepSeek's $0.87 is about 1/29th of Claude Opus 4.7 ($25 per million output tokens), not 1/17th; spread (17 to 34 times) starts at about 29.
+- **Issue 3 / Issue 5:** note on DeepSeek V4-Pro price; METR trial point now states the figure behind the 39-point gap.
 
-## Notes
+## AI assistance and interests
 
-Every figure is sourced in the linked paper and marked by the kind of source: vendor claims are labelled by the seller's business model, not treated as findings. Conflict of interest: the series is produced with assistance from an Anthropic model, and Anthropic is among the companies it tracks, so any reading that touches Anthropic is non-neutral and primary or vendor-independent sources are preferred. For Issue 7, models from OpenAI and Google also helped. That issue compares the subscriptions and prices of all three companies with those of others, and a Claude model measured a Claude plan and two ChatGPT plans for it. Independent analysis, not investment advice. CC BY 4.0.
+The author directed the work and approved this version for release.
+
+| Model, maker | Harness | Work done | Its maker's interest |
+|---|---|---|---|
+| Claude Opus 4.8 to 5.6, Anthropic | not recorded | Series draft, plan measurements, page updates | Tracked in this series and compared in Issue 7 subscriptions and prices |
+| GPT-6, OpenAI | not recorded | Earlier code updates and assistance for Issue 7 | Tracked in this series and compared in Issue 7 subscriptions and prices |
+| Model not recorded, Google | not recorded | Assistance for Issue 7 | Tracked in this series and compared in Issue 7 subscriptions and prices |
+| Gemini 4 Neon, Google | Antigravity 1.6.5 | Draft of this page | As above |
+| Claude Fable 5.2, Anthropic | Claude Code 2.1.358 | Planning, check of the draft | Tracked in this series and compared in Issue 7 subscriptions and prices |
+
+These models are not neutral, and AI errors may survive review.
+
+Independent analysis, not investment advice.
+
+## Licence
+
+Creative Commons Attribution 4.0 International (CC BY 4.0). See `LICENSE`.
