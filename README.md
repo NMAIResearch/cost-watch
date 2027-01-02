@@ -67,17 +67,17 @@ To add an issue: append it to `"issues"` in `costwatch.json`, update indicator r
 - **Issue 1:** DeepSeek's $0.87 is about 1/29th of Claude Opus 4.7 ($25 per million output tokens), not 1/17th; spread (17 to 34 times) starts at about 29.
 - **Issue 3 / Issue 5:** note on DeepSeek V4-Pro price; METR trial point now states the figure behind the 39-point gap.
 
-## AI assistance and interests
+## AI assistance
 
 The author directed the work and approved this version for release.
 
-| Model, maker | Harness | Work done | Its maker's interest |
-|---|---|---|---|
-| Claude Opus 4.8 to 5.6, Anthropic | not recorded | Series draft, plan measurements, page updates | Tracked in this series and compared in Issue 7 subscriptions and prices |
-| GPT-6, OpenAI | not recorded | Earlier code updates and assistance for Issue 7 | Tracked in this series and compared in Issue 7 subscriptions and prices |
-| Model not recorded, Google | not recorded | Assistance for Issue 7 | Tracked in this series and compared in Issue 7 subscriptions and prices |
-| Gemini 4 Neon, Google | Antigravity 1.6.5 | Draft of this page | As above |
-| Claude Fable 5.2, Anthropic | Claude Code 2.1.358 | Planning, check of the draft | Tracked in this series and compared in Issue 7 subscriptions and prices |
+| Model, maker | Harness | Work done |
+|---|---|---|
+| Claude Opus 4.8 to 5.6, Anthropic | not recorded | Series draft, plan measurements, page updates |
+| GPT-6, OpenAI | not recorded | Earlier code updates and assistance for Issue 7 |
+| Model not recorded, Google | not recorded | Assistance for Issue 7 |
+| Gemini 4 Neon, Google | Antigravity 1.6.5 | Draft of this page |
+| Claude Fable 5.2, Anthropic | Claude Code 2.1.358 | Planning, check of the draft |
 
 These models are not neutral, and AI errors may survive review.
 
